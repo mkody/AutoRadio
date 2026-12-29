@@ -15,10 +15,15 @@ services:
     volumes:
       - ./status.xsl:/usr/share/icecast/web/status.xsl:ro
       - ./style-status.css:/usr/share/icecast/web/style-status.css:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   liquidsoap:
     container_name: autoradio-liquidsoap
-    image: docker.io/savonet/liquidsoap:v2.4.0
+    image: docker.io/savonet/liquidsoap:v2.4.7
     restart: unless-stopped
     command: ["/script.liq"]
     depends_on:
@@ -32,3 +37,8 @@ services:
     volumes:
       - ./music:/music:ro
       - ./script.liq:/script.liq:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
